@@ -6,7 +6,7 @@ export default defineConfig({
   server: {
     port: 5173,
     // The browser calls relative /api URLs; Vite forwards them to the Spring Boot API.
-    proxy: { '/api': process.env.API_URL || 'http://localhost:8080' },
+    proxy: { '/api': process.env.API_URL || 'http://localhost:8085' },
   },
   test: {
     environment: 'jsdom',

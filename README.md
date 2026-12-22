@@ -10,32 +10,43 @@ Login, admin features and deployment are out of scope.
 
 ## Run it
 
-Prerequisites: JDK 21, Maven 3.9+, Node.js 20+.
+Prerequisites: JDK 21, Maven 3.9+, Node.js 20+. The commands work in PowerShell, cmd and bash.
+
+Terminal 1, the API on http://localhost:8085 (it seeds 50,007 products at startup, about 2 s):
 
 ```sh
-# 1. API on http://localhost:8080 (seeds 50,007 products on startup, ~2 s)
 cd backend
 mvn spring-boot:run
+```
 
-# 2. UI on http://localhost:5173 (in another terminal)
+Terminal 2, the UI on http://localhost:5173:
+
+```sh
 cd frontend
 npm install
 npm run dev
 ```
 
 Open http://localhost:5173. The UI calls relative `/api` URLs, and the Vite dev server proxies them to the API.
-If port 8080 is busy, run the API on another port and point the proxy at it:
 
+If port 8085 is busy, run the API on another port and point the proxy at it:
+
+```powershell
+# PowerShell
+mvn spring-boot:run "-Dspring-boot.run.arguments=--server.port=8090"
+$env:API_URL="http://localhost:8090"; npm run dev
+```
 ```sh
+# bash
 mvn spring-boot:run -Dspring-boot.run.arguments=--server.port=8090
-API_URL=http://localhost:8090 npm run dev      # PowerShell: $env:API_URL="http://localhost:8090"; npm run dev
+API_URL=http://localhost:8090 npm run dev
 ```
 
 ## Run the tests
 
 ```sh
-cd backend  && mvn test     # 37 tests: unit (validation/normalization) + API tests on the full seed
-cd frontend && npm test     # 5 tests: rendering, debounce, stale responses, paging, errors
+cd backend;  mvn test      # 37 tests: unit (validation/normalization) + API tests on the full seed
+cd frontend; npm test      # 5 tests: rendering, debounce, stale responses, paging, errors
 ```
 
 ## API
